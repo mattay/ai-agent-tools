@@ -1,0 +1,32 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node/JS (if we add tools later)
+node_modules/
+package-lock.json
+dist/
+build/
+
+# Python (if we add benchmarks later)
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Logs
+*.log
+
+# Benchmark results (will be in results/ but maybe large files)
+benchmarks/results/*.json
+!benchmarks/results/.gitkeep
+
+# Temporary files
+tmp/
+*.tmp
