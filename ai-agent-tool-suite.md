@@ -183,6 +183,54 @@ context-cache status
 
 ---
 
+### 7. `log` / `log-stats` (Usage Analytics & Telemetry)
+**Description**: Tracks all tool invocations, token usage, and performance metrics. `log` records events; `log-stats` aggregates and reports.
+
+**Key Features**:
+- `log`: Records every tool call with timestamp, input/output tokens, and latency
+- `log-stats`: Aggregates metrics by session, task, or tool type with LLM-optimized output
+- Real-time token budget alerts (warns at 50%, 80%, 95% of context window)
+- Cross-session persistence for trend analysis
+- Export data in compact JSON for agent self-optimization
+
+**Example Usage**:
+```bash
+log event --tool read --tokens 1200 --duration 0.3s
+log-stats session --summary
+log-stats compare --baseline yesterday --current today
+log-stats alert --threshold 80
+```
+
+**Example Output (log-stats)**:
+```json
+{
+  "session_id": "sess_20240502_143022",
+  "duration_seconds": 847,
+  "tools_invoked": 23,
+  "token_usage": {
+    "input": 4520,
+    "output": 2890,
+    "total": 7410,
+    "budget_percent": 18.5
+  },
+  "breakdown": [
+    {"tool": "code-parse", "calls": 5, "tokens": 450},
+    {"tool": "impact-analyze", "calls": 3, "tokens": 380},
+    {"tool": "read", "calls": 8, "tokens": 5200},
+    {"tool": "edit", "calls": 4, "tokens": 890}
+  ],
+  "est_cost_usd": 0.18,
+  "vs_baseline": "-32% tokens vs yesterday",
+  "savings_from_optimized_tools": "2,340 tokens"
+}
+```
+
+**Problem Solved**: No visibility into token burn rate or tool efficiency; agents can't self-optimize without metrics.
+
+**Token Efficiency**: Minimal overhead (~20 tokens per `log` entry, ~80 for `log-stats` query) vs saves 1000s of tokens through awareness and optimization recommendations.
+
+---
+
 ## Existing & Similar Tools
 
 | Tool | Purpose | Gap vs Proposed Suite |
@@ -294,6 +342,7 @@ Early adopters would be:
 | Semantic code search | ✅ | ⚠️ (basic) | ✅ | ✅ | ⚠️ (basic) |
 | Dependency impact analysis | ✅ | ❌ | ❌ | ⚠️ (visual) | ❌ |
 | Context caching | ✅ | ⚠️ (limited) | ⚠️ (limited) | ⚠️ (limited) | ⚠️ (limited) |
+| log / log-stats | ✅ | ❌ | ⚠️ (basic) | ❌ | ❌ |
 | Pi extension support | ✅ | ❌ | ❌ | ❌ | ❌ |
 
 ### Customer Acquisition Strategy
